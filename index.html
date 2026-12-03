@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko" data-public-archive>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMP Router Studio | 문항과 라우터 출력</title>
+<style>
+:root{color-scheme:light;--ink:#172925;--muted:#445c56;--border:#cedbd5;--green:#0b6047;--paper:#f2f5f2;font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}.top{background:#193f33;color:#fff}.bar,main{max-width:1250px;margin:auto;padding:0 32px}.bar{min-height:60px;display:flex;gap:20px;align-items:center;justify-content:space-between}.brand{font-size:17px;font-weight:750;letter-spacing:-.025em}.connection{font-size:14px}.heading{padding:29px 0 20px}.heading h1{font-size:clamp(26px,4vw,37px);margin:0;letter-spacing:-.055em}.heading p{color:var(--muted);margin:5px 0 0}.layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:30px}.panel{border:1px solid var(--border);background:white;border-radius:14px;padding:24px}.panel h2{font-size:21px;margin:0 0 17px;letter-spacing:-.035em}label,.label{display:block;font-size:14px;font-weight:700;margin:14px 0 5px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}input,textarea,select,button{font:inherit}select,input,textarea{width:100%;padding:9px 11px;border:1px solid #8ca69a;border-radius:7px;color:var(--ink);background:white;font-size:15px}textarea{display:block;min-height:43px;line-height:1.45;resize:vertical}#stem{min-height:110px}.choice{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:9px;margin-top:8px}.choice label{font-size:14px;min-width:18px;margin:9px 0}select:disabled,input:disabled,textarea:disabled{color:var(--muted);background:#eff3f0;opacity:1}button{cursor:pointer}.primary{width:100%;border:0;border-radius:7px;padding:12px;background:var(--green);color:white;font-weight:700;margin-top:18px}.actionRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actionRow button{border:1px solid #306a54;border-radius:7px;padding:8px 13px;background:#fff;color:#194b39;font-weight:650}.actionRow #continue{background:#0b6047;color:white}.primary:hover{background:#094a38}.primary:disabled{background:#49695c;cursor:wait}fieldset{min-width:0;border:0;margin:0;padding:0}.hint{font-size:13px;color:var(--muted);margin:6px 0}.status{border-left:3px solid var(--green);background:#eef5ef;border-radius:3px;padding:10px 13px;margin-bottom:14px}#phase{display:block;font-size:15px}#detail{margin:3px 0 0}.answers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.answer{border:1px solid var(--border);border-radius:9px;padding:13px}.answer h3{font-size:15px;margin:0}.letter{display:block;font-size:34px;letter-spacing:-.05em;line-height:1.25;margin:9px 0 5px}.choiceText{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}.mark{color:var(--green);font-size:13px;font-weight:650;margin:5px 0 0}.source{font-size:12px;color:var(--muted);margin:5px 0 0}table{width:100%;border-collapse:collapse;font-size:14px;margin:15px 0 0}caption{text-align:left;font-weight:700;padding-bottom:4px}th,td{padding:7px 5px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead th{color:var(--muted);font-size:13px}.error{border:1px solid #deafa6;color:#852d1e;background:#fff3ef;padding:10px;border-radius:6px;margin-top:12px;overflow-wrap:anywhere}details{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}summary{cursor:pointer;font-weight:650;font-size:14px}dl{font-size:13px;margin:12px 0 0}dt{font-weight:650}dd{margin:2px 0 9px;color:var(--muted);overflow-wrap:anywhere}pre{background:#eff4ef;color:#263c32;max-height:245px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;font-size:12px}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #007cbe;outline-offset:2px}[hidden]{display:none!important}@media(max-width:860px){.layout{grid-template-columns:1fr}.bar,main{padding:0 17px}.panel{padding:18px}.heading{padding:19px 0 15px}}@media(max-width:440px){.bar{gap:8px}.brand,.connection{font-size:13px}.answers,.pair{grid-template-columns:1fr}.heading p{font-size:14px}}
+
+:root{--ink:#192c25;--green:#075846;--paper:#f4f5f0;--muted:#53635b;--border:#cbd4cc}
+
+body{padding-bottom:34px}
+.bar,main{max-width:1290px}
+.bar{min-height:62px}
+.brand{display:flex;align-items:center;gap:.48rem}
+.brand span:last-child{font-weight:500}
+.brandmark{font:24px/1 monospace;border:1px solid #a0c3ad;border-radius:5px;padding:3px 6px;color:#d8f5d4;margin-right:3px}
+.connection{font-size:13px}
+
+.heading{padding:30px 0 18px}
+.heading h1{font-size:clamp(28px,3.5vw,45px)}
+.switch{display:flex;gap:0;margin-bottom:18px;background:#e9eee8;border:1px solid #c6d1c8;border-radius:8px;padding:4px;width:fit-content;max-width:100%}
+.switch button{background:none;border:1px solid transparent;border-radius:5px;color:#475a4e;padding:7px 18px;text-align:left}
+.switch button[aria-pressed=true]{border-color:#9fb3a5;background:white;color:#134e3a}
+.switch strong,.switch small{display:block}
+.switch small{font-size:12px}
+.layout{align-items:start;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.panel{border-radius:7px;padding:clamp(16px,2vw,26px);min-width:0}
+.panel h2{font-size:22px;margin:0 0 13px}
+.questionPanel{border-top:3px solid #366451}
+.routePanel{border-top:3px solid #739581}
+.resultPanel{grid-column:1/-1}
+.panel h3{font-size:15px;margin:15px 0 8px}
+.answer h3{margin:0}
+.answer{border-radius:5px}
+.source{font-size:13px}
+.stem{font:600 clamp(1.25rem,2vw,1.7rem)/1.4 "STIX Two Text",Georgia,"Apple SD Gothic Neo",serif;margin:20px 0 13px;white-space:pre-wrap}
+.savedChoices{padding:0;margin:0;list-style:none}
+.savedChoices li{display:flex;align-items:baseline;gap:10px;padding:9px 1px;border-top:1px solid #dce3dc}
+.tag{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid #c4d1c8;border-radius:4px;font:600 13px monospace}
+.savedChoices li p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pair label:first-child{margin-top:0}
+.metrics{display:flex;flex-wrap:wrap;gap:6px}
+.metric{min-width:90px;flex:1;border-top:1px solid var(--border);padding:6px 0}
+.metric small,.metric b{display:block}
+.metric small,.chart label{font-size:12px;color:var(--muted)}
+.metric b{font:650 16px/1.6 ui-monospace,monospace;white-space:nowrap}
+.chart{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
+.barRow{display:grid;grid-template-columns:25px minmax(8px,1fr) 36px;gap:5px;align-items:center;font:12px/1.5 ui-monospace,monospace}
+.barRow b{text-align:right;font-weight:500}
+.barRow meter{width:100%;height:12px;accent-color:#437961}
+.barRow meter::-webkit-meter-optimum-value{background:#49826a}
+.barRow meter::-webkit-meter-bar{background:#e4ebe4;border:0}
+.tokenHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.tokenHead label{margin:0;font-size:12px}
+.tokenHead input{width:72px;padding:4px 6px}
+.tokenTable{margin:0}
+.tokenTable td,.tokenTable th{padding:4px}
+.tokenTable td{font-family:ui-monospace,monospace}
+.inputSummary{color:#42554a;font-size:13px;margin:8px 0 12px}
+.status{margin:3px 0 12px}
+.primary:disabled{background:#d5ded7;color:#405348;cursor:not-allowed}
+.answer .choiceText{font-size:16px}
+.resultPanel table{max-width:100%}
+#archiveOrigin{overflow-wrap:anywhere}
+#captureInputs:empty{display:none}
+
+@media(max-width:780px){
+.layout{grid-template-columns:1fr}
+.resultPanel{grid-column:auto}
+.heading{padding:20px 0 12px}
+}
+@media(max-width:440px){
+.switch{width:100%}
+.switch button{flex:1;padding:6px 8px}
+.answers{grid-template-columns:1fr 1fr}
+.savedChoices li{padding-block:7px}
+.bar{flex-wrap:wrap;gap:0;padding-block:6px}
+.connection{font-size:12px}
+.chart{gap:5px}
+.metric{min-width:80px}
+}
+
+#differentTokens select { width: auto; font-size: 13px; margin: 0 0 8px; }
+#exampleList { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+#exampleList button { padding: 5px 9px; border: 1px solid #9eafa4; border-radius: 5px; background: white; color: var(--ink); font-size: 14px; }
+#exampleList button:hover, #exampleList button:focus-visible { border-color: var(--green); }
+#exampleList button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: white; }
+#pipeline { padding-left: 22px; font-size: 14px; }
+#pipeline li { padding: 4px 0; }
+#knownAnswer { font-weight: 650; }
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><span class="brand"><span class="brandmark" aria-hidden="true">▦</span>CMP <span>Router Studio</span></span><span class="connection" id="connection" role="status">공개 데모 · 실시간 장비 미연결</span></div></header>
+<main><div class="heading"><h1>문항과 라우터 출력</h1><p>문항별 Expert 배정과 모델이 선택한 답을 확인합니다.</p></div>
+<nav class="switch" aria-label="문항 소스">
+<button type="button" id="savedTab" aria-pressed="true"><strong>저장된 문항</strong><small>입력과 실보드 측정 기록</small></button>
+<button type="button" id="liveTab" aria-pressed="false"><strong>예시 문항 16개</strong><small>질문과 기준 정답</small></button>
+</nav>
+<div class="layout">
+<section class="panel questionPanel"><h2>문항</h2>
+<div id="savedForm"><div class="pair"><div><label for="savedCase">문항 선택</label><select id="savedCase"></select></div><div><label for="savedMode">라우터 모드</label><select id="savedMode"></select></div></div>
+<p id="savedStem" class="stem">저장된 문항을 불러오는 중입니다.</p><ol id="savedChoices" class="savedChoices" aria-label="선택지"></ol><div class="actionRow"><button id="useSaved" type="button" disabled>이 문항으로 실시간 실행</button></div>
+</div>
+<div id="liveForm" hidden><form id="form"><fieldset id="controls">
+<div class="pair"><div><label for="route">실행 경로</label><select id="route"><option value="board">실제 FPGA · 보드 반환 배정</option><option value="rehearsal">GPU 예행 · 소프트웨어 기준 배정</option></select></div><div><label for="mode">라우터 모드</label><select id="mode"><option value="identity">원본 Top2</option><option>A512</option><option>B25</option></select></div></div>
+<p class="hint" id="exampleHint"></p><div id="exampleList" aria-label="예시 문항"></div>
+<label for="preset">문항 불러오기</label><select id="preset"><option value="">새 문항 직접 입력</option></select>
+<label for="stem">질문 또는 지문</label><textarea id="stem" rows="4" required></textarea>
+<span class="label">보기</span><div id="choices"></div>
+<label for="gold">정답 (선택)</label><select id="gold"><option value="">채점 안 함</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+<p id="routeHelp" class="hint"></p><p class="hint">질문과 보기 A–D 전체를 512토큰 입력에 담을 수 있는지 서버가 확인합니다.</p>
+<button class="primary" id="run" type="submit" disabled>입력 준비</button></fieldset></form>
+<div class="actionRow"><button id="continue" hidden>GPU 후단 예행 시작</button><button id="cancel" hidden>준비 취소</button><button id="retry" hidden>GPU 다시 연결</button></div></div>
+</section>
+<section class="panel routePanel" aria-labelledby="routing"><h2 id="routing">라우터 출력</h2>
+<div class="status" role="status" aria-live="polite"><strong id="phase">저장 기록 불러오는 중</strong><p class="hint" id="detail"></p></div>
+<p id="knownAnswer" hidden></p><ol id="pipeline" aria-label="실행 단계" hidden></ol>
+<div id="captureInputs"></div>
+<div id="inspector" hidden><div id="boardMetrics" class="metrics"></div>
+<h3>Expert별 배정 수</h3><div class="chart" id="expertChart" aria-label="Expert별 배정 횟수"></div>
+<div class="tokenHead"><h3>토큰별 Top2</h3><label for="tokenIndex">토큰 <input id="tokenIndex" type="number" min="0" value="0" step="1"></label></div>
+<div id="differentTokens"></div>
+<table class="tokenTable"><thead><tr><th>순위</th><th>Expert ID</th><th>Gate / BF16 비트</th><th id="referenceHeader" hidden>SW 기준 ID / BF16</th></tr></thead><tbody id="tokenData"></tbody></table></div>
+<div class="error" id="error" role="alert" hidden></div>
+</section>
+<section class="panel resultPanel" aria-labelledby="results"><h2 id="results">모델 답변</h2><div class="answers"><article class="answer"><h3>GPU 원본</h3><p class="source" id="baselineSource">원본 Top2 배정</p><strong class="letter" id="baselineLabel">—</strong><div class="choiceText" id="baselineText"></div><p class="mark" id="baselineMark"></p></article>
+<article class="answer"><h3>라우터 경유 GPU</h3><p class="source" id="source">응답 대기</p><strong class="letter" id="answerLabel">—</strong><div class="choiceText" id="answerText"></div><p class="mark" id="answerMark"></p></article></div>
+<table><caption>선택지별 모델 점수 (logit)</caption><thead><tr><th scope="col">보기</th><th scope="col">GPU 원본</th><th scope="col">라우터 경유</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="hint" id="ties"></p>
+<details id="archived" hidden><summary>저장된 소프트웨어 평가</summary><p class="hint" id="archiveOrigin"></p>
+<table><caption>저장된 소프트웨어 평가</caption><thead><tr><th scope="col">모드</th><th scope="col">예측</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody id="archiveRows"></tbody></table></details>
+<details><summary>요청과 측정값</summary><dl id="measurements"></dl><pre id="trace">실행 기록을 기다립니다.</pre></details>
+</section></div></main>
+<script src="./live.js" defer></script><script src="./public.js" defer></script></body></html>
